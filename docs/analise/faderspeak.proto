@@ -1,0 +1,398 @@
+// Recuperado de faderspeak.proto
+syntax = "proto2";
+package faderspeak;
+// option campo 1 = "com.airfader.mobile.faderspeak"
+// option campo 8 = "FaderSpeak"
+
+enum CmdParam {
+  CMD_NONE = 0;
+  CMD_SENDPARAM = 1;
+  CMD_SYNCPARAM = 2;
+  CMD_SYNCCHANNEL = 3;
+  CMD_GETSYS = 4;
+  CMD_GOODBYE = 9;
+  CMD_CHANNELSYNC = 10;
+  CMD_BUSSYNC = 11;
+  CMD_GEQSYNC = 12;
+  CMD_RACKSYNC = 13;
+  CMD_OUTPORTSYNC = 14;
+  CMD_MUTEMASTERSYNC = 15;
+  CMD_RESYNC = 16;
+}
+
+enum ChType {
+  CHTYPE_NONE = 0;
+  CHTYPE_INPUT = 1;
+  CHTYPE_STIN = 2;
+  CHTYPE_MIX = 3;
+  CHTYPE_MATRIX = 4;
+  CHTYPE_STEREO = 5;
+  CHTYPE_MONITOR = 6;
+  CHTYPE_CUE = 7;
+  CHTYPE_OSC = 8;
+  CHTYPE_TB = 9;
+  CHTYPE_HA_IN = 10;
+  CHTYPE_MS_IN = 11;
+  CHTYPE_SLOT_IN = 12;
+  CHTYPE_SLOT_OUT = 13;
+  CHTYPE_OMNI_OUT = 14;
+  CHTYPE_D2TR_OUT = 15;
+  CHTYPE_RACK = 16;
+  CHTYPE_EFFECT = 17;
+  CHTYPE_CLIP = 18;
+}
+
+enum ChParam {
+  CH_NONE = 0;
+  CH_HA = 1;
+  CH_PHANTOM = 2;
+  CH_PHASE = 3;
+  CH_FADER = 4;
+  CH_RELATIVEHA = 5;
+  CH_RELATIVEFADER = 6;
+  CH_ON = 7;
+  CH_CUE = 8;
+  CH_NAME = 9;
+  CH_PAN = 10;
+  CH_BALANCE = 11;
+  CH_GROUP = 12;
+  CH_PAIR = 13;
+  CH_BUSTYPE = 14;
+  CH_PANLINK = 15;
+  CH_MUTEGROUP = 16;
+  CH_DCAGROUP = 17;
+  CH_INSERTON = 18;
+  CH_DIRECTOUTON = 19;
+  CH_TOSTEREOON = 20;
+  CH_TOMONOON = 21;
+  CH_PATCHIN = 22;
+  CH_EQHPFON = 23;
+  CH_EQHPFFREQ = 24;
+  CH_EQATT = 25;
+  CH_EQTYPE = 26;
+  CH_EQON = 27;
+  CH_EQ1TYPE = 28;
+  CH_EQ4TYPE = 29;
+  CH_EQ1HPFON = 30;
+  CH_EQ4LPFON = 31;
+  CH_EQ1Q = 32;
+  CH_EQ1F = 33;
+  CH_EQ1G = 34;
+  CH_EQ2Q = 35;
+  CH_EQ2F = 36;
+  CH_EQ2G = 37;
+  CH_EQ3Q = 38;
+  CH_EQ3F = 39;
+  CH_EQ3G = 40;
+  CH_EQ4Q = 41;
+  CH_EQ4F = 42;
+  CH_EQ4G = 43;
+  CH_SENDTOMIX = 44;
+  CH_SENDTOMIXON = 45;
+  CH_SENDTOMIXPRE = 46;
+  CH_SENDTOMIXPAN = 47;
+  CH_SENDTOMATRIX = 48;
+  CH_SENDTOMATRIXON = 49;
+  CH_SENDTOMATRIXPRE = 50;
+  CH_SENDTOMATRIXPAN = 51;
+  CH_DYN0ON = 52;
+  CH_DYN0TYPE = 53;
+  CH_DYN0ATTACK = 54;
+  CH_DYN0RANGE = 55;
+  CH_DYN0HOLD = 56;
+  CH_DYN0DECAY = 57;
+  CH_DYN0RATIO = 58;
+  CH_DYN0GAIN = 59;
+  CH_DYN0KNEE = 60;
+  CH_DYN0THRESHOLD = 61;
+  CH_DYN1ON = 62;
+  CH_DYN1TYPE = 63;
+  CH_DYN1ATTACK = 64;
+  CH_DYN1RANGE = 65;
+  CH_DYN1HOLD = 66;
+  CH_DYN1RELEASE = 67;
+  CH_DYN1RATIO = 68;
+  CH_DYN1GAIN = 69;
+  CH_DYN1KNEE = 70;
+  CH_DYN1THRESHOLD = 71;
+  CH_EQFLATTEN = 72;
+  CH_METERPRE = 73;
+  CH_TYPE = 74;
+  CH_HARDNAME = 75;
+  CH_METERDYN0IN = 76;
+  CH_METERDYN1IN = 77;
+  CH_METERDYN0GR = 78;
+  CH_METERDYN1GR = 79;
+  CH_METEREQIN = 80;
+  CH_METEREQOUT = 81;
+  CH_METERPOST = 82;
+}
+
+enum GEQParam {
+  GEQ_NONE = 0;
+  GEQ_TYPE = 1;
+  GEQ_BANDSAVAIL = 2;
+  GEQ_LINK = 3;
+  GEQ_LINKLR = 4;
+  GEQ_ON = 5;
+  GEQ_BAND = 6;
+  GEQ_SOURCE = 7;
+}
+
+enum MsgType {
+  MSG_OK = 0;
+  MSG_FAIL = 1;
+  MSG_AUTH = 2;
+  MSG_DENIED = 3;
+  MSG_CONSOLE_ONLINE = 5;
+  MSG_CONSOLE_OFFLINE = 6;
+  MSG_BCAST = 9;
+}
+
+enum GenParam {
+  GEN_NONE = 0;
+  GEN_MUTEMASTER = 1;
+  GEN_SELCHANNEL = 2;
+  GEN_METERS = 3;
+  GEN_OUT_NONE = 5;
+  GEN_OUT_DELAYON = 6;
+  GEN_OUT_DELAYTIME = 7;
+  GEN_OUT_PHASE = 8;
+  GEN_OUT_ATT = 9;
+  GEN_OUT_NAME = 10;
+  GEN_OUT_COUNT = 11;
+  GEN_OUT_ALL = 12;
+}
+
+message BaseMessage {
+  optional Command command = 1;
+  optional ChannelParam channelParam = 2;
+  optional GenMessage genMessage = 3;
+  optional UserRecord userRecord = 4;
+  optional SystemStatus sysStatus = 5;
+  optional ChannelSync channelSync = 6;
+  optional BusSync busSync = 7;
+  optional GEQSync geqSync = 8;
+  optional RackSync rackSync = 9;
+  optional uint32 sessionID = 10;
+  optional string userName = 11;
+  optional string passHash = 12;
+  optional GEQSetParam geqSetParam = 13;
+  optional string version = 14;
+  optional GeneralParam generalParam = 15;
+  repeated MeterData meterData = 16;
+}
+
+message Command {
+  required CmdParam command = 1;
+  required ChParam param = 2;
+  optional ChType chType = 3;
+  optional int32 channelLo = 5;
+  optional int32 channelHi = 6;
+  optional int32 indexLo = 7;
+  optional int32 indexHi = 8;
+}
+
+message GeneralParam {
+  required GenParam param = 1;
+  required int32 index = 2;
+  optional int32 subindex = 3;
+  optional bool request = 4;
+  repeated int32 value = 6;
+  repeated string valuestr = 7;
+}
+
+message ChannelParam {
+  required ChParam param = 1;
+  optional ChType chType = 2;
+  required int32 channel = 3;
+  optional int32 index = 4;
+  repeated int32 value = 5;
+  repeated string valuestr = 16;
+}
+
+message GEQSetParam {
+  required GEQParam param = 1;
+  required int32 rack = 2;
+  optional int32 index = 3;
+  repeated int32 value = 4;
+}
+
+message OutportParam {
+  required OutportParam param = 1;
+  required int32 index = 2;
+  required int32 value = 3;
+}
+
+message SystemStatus {
+  optional int32 consoleType = 1;
+  optional int32 consoleStatus = 2;
+  optional int32 meterStatus = 3;
+  optional int32 clockSpeed = 4;
+  optional int32 chOffsetInput = 10;
+  optional int32 chOffsetSTIN = 11;
+  optional int32 chOffsetMix = 12;
+  optional int32 chOffsetMatrix = 13;
+  optional int32 chOffsetStereo = 14;
+  optional int32 chOffsetMonitor = 15;
+  optional int32 maxInputs = 16;
+  optional int32 maxSTIN = 17;
+  optional int32 maxMix = 18;
+  optional int32 maxMatrix = 19;
+  optional string consoleLabel = 32;
+}
+
+message GenMessage {
+  required MsgType msgtype = 1;
+  optional string message = 2;
+}
+
+message UserRecord {
+  required uint32 userId = 1;
+  required string userName = 2;
+  required string passHash = 3;
+  required bool active = 4;
+  required bool accessChannel = 5;
+  required bool accessMainMix = 6;
+  repeated bool accessMix = 7;
+  repeated bool accessMatrix = 8;
+  repeated bool accessChannels = 9;
+  optional bool accessMasters = 10;
+  optional bool accessRack = 11;
+}
+
+message ChannelSync {
+  required int32 Channel = 1;
+  optional ChType chType = 2;
+  optional int32 HA = 3;
+  optional bool Phantom = 4;
+  optional bool Phase = 5;
+  optional int32 Fader = 6;
+  optional int32 RelativeHA = 7;
+  optional int32 RelativeFader = 8;
+  optional bool On = 9;
+  optional bool Cue = 10;
+  optional string Name = 11;
+  optional int32 Pan = 12;
+  optional int32 Balance = 13;
+  optional int32 Group = 14;
+  optional int32 Pair = 15;
+  optional int32 BusType = 16;
+  optional int32 PanLink = 17;
+  optional bool MuteGroup1 = 18;
+  optional bool MuteGroup2 = 19;
+  optional bool MuteGroup3 = 20;
+  optional bool MuteGroup4 = 21;
+  optional bool MuteGroup5 = 22;
+  optional bool MuteGroup6 = 23;
+  optional bool MuteGroup7 = 24;
+  optional bool MuteGroup8 = 25;
+  optional bool DCAGroup1 = 26;
+  optional bool DCAGroup2 = 27;
+  optional bool DCAGroup3 = 28;
+  optional bool DCAGroup4 = 29;
+  optional bool DCAGroup5 = 30;
+  optional bool DCAGroup6 = 31;
+  optional bool DCAGroup7 = 32;
+  optional bool DCAGroup8 = 33;
+  optional bool InsertOn = 34;
+  optional bool DirectOutOn = 35;
+  optional bool ToStereoOn = 36;
+  optional bool ToMonoOn = 37;
+  optional int32 PatchIn = 38;
+  optional bool EQHPFOn = 39;
+  optional int32 EQHPFFreq = 40;
+  optional int32 EQAtt = 41;
+  optional int32 EQType = 42;
+  optional bool EQOn = 43;
+  optional int32 EQ1Type = 44;
+  optional int32 EQ4Type = 45;
+  optional bool EQ1HPFOn = 46;
+  optional bool EQ4LPFOn = 47;
+  optional int32 EQ1Q = 48;
+  optional int32 EQ1F = 49;
+  optional int32 EQ1G = 50;
+  optional int32 EQ2Q = 51;
+  optional int32 EQ2F = 52;
+  optional int32 EQ2G = 53;
+  optional int32 EQ3Q = 54;
+  optional int32 EQ3F = 55;
+  optional int32 EQ3G = 56;
+  optional int32 EQ4Q = 57;
+  optional int32 EQ4F = 58;
+  optional int32 EQ4G = 59;
+  optional bool Dyn0On = 60;
+  optional int32 Dyn0Type = 61;
+  optional int32 Dyn0Attack = 62;
+  optional int32 Dyn0Range = 63;
+  optional int32 Dyn0Hold = 64;
+  optional int32 Dyn0Decay = 65;
+  optional int32 Dyn0Ratio = 66;
+  optional int32 Dyn0Gain = 67;
+  optional int32 Dyn0Knee = 68;
+  optional int32 Dyn0Threshold = 69;
+  optional bool Dyn1On = 70;
+  optional int32 Dyn1Type = 71;
+  optional int32 Dyn1Attack = 72;
+  optional int32 Dyn1Range = 73;
+  optional int32 Dyn1Hold = 74;
+  optional int32 Dyn1Release = 75;
+  optional int32 Dyn1Ratio = 76;
+  optional int32 Dyn1Gain = 77;
+  optional int32 Dyn1Knee = 78;
+  optional int32 Dyn1Threshold = 79;
+  optional string HardName = 80;
+  repeated int32 SendToMix = 81;
+  repeated bool SendToMixOn = 82;
+  repeated bool SendToMixPre = 83;
+  repeated int32 SendToMixPan = 84;
+  repeated int32 SendToMatrix = 85;
+  repeated bool SendToMatrixOn = 86;
+  repeated bool SendToMatrixPre = 87;
+  repeated int32 SendToMatrixPan = 88;
+}
+
+message BusSync {
+  required int32 BusChannel = 1;
+  required int32 StartCh = 2;
+  repeated ChType chType = 3;
+  repeated bool On = 4;
+  repeated bool Pos = 5;
+  repeated bool Cue = 6;
+  repeated int32 Level = 7;
+  repeated int32 Pan = 8;
+  repeated string Name = 10;
+  repeated string HardName = 11;
+  repeated bool Pair = 12;
+  repeated bool PanLink = 13;
+  repeated int32 BusType = 14;
+}
+
+message GEQSync {
+  required int32 GEQRack = 1;
+  optional int32 GEQType = 2;
+  optional int32 GEQBandsAvail = 3;
+  optional int32 GEQLink = 4;
+  optional int32 GEQLinkLR = 5;
+  optional bool GEQOn = 6;
+  repeated int32 GEQBand = 7;
+}
+
+message RackSync {
+  required int32 RackSlot = 1;
+  optional int32 RackType = 2;
+  optional int32 RackSource = 3;
+}
+
+message MeterData {
+  required int32 m_ch = 1;
+  required ChType chType = 2;
+  repeated int32 m_pre = 3;
+  repeated int32 m_eq_IN = 4;
+  repeated int32 m_eq_OUT = 5;
+  repeated int32 m_dyn0_IN = 6;
+  repeated int32 m_dyn0_GR = 7;
+  repeated int32 m_dyn1_IN = 8;
+  repeated int32 m_dyn1_GR = 9;
+  repeated int32 m_post = 10;
+}

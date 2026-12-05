@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <rect width="1024" height="1024" fill="#0A0A0A"/>
+  <g stroke-linecap="round">
+    <line x1="332" y1="232" x2="332" y2="792" stroke="#2A2A2A" stroke-width="28"/>
+    <line x1="512" y1="232" x2="512" y2="792" stroke="#2A2A2A" stroke-width="28"/>
+    <line x1="692" y1="232" x2="692" y2="792" stroke="#2A2A2A" stroke-width="28"/>
+    <line x1="332" y1="560" x2="332" y2="792" stroke="#5C5C5C" stroke-width="28"/>
+    <line x1="512" y1="380" x2="512" y2="792" stroke="#5C5C5C" stroke-width="28"/>
+    <line x1="692" y1="620" x2="692" y2="792" stroke="#5C5C5C" stroke-width="28"/>
+  </g>
+  <rect x="262" y="522" width="140" height="76" rx="20" fill="#F5F5F5"/>
+  <rect x="442" y="342" width="140" height="76" rx="20" fill="#4ADE80"/>
+  <rect x="622" y="582" width="140" height="76" rx="20" fill="#F5F5F5"/>
+  <line x1="286" y1="560" x2="378" y2="560" stroke="#0A0A0A" stroke-width="10"/>
+  <line x1="466" y1="380" x2="558" y2="380" stroke="#0A0A0A" stroke-width="10"/>
+  <line x1="646" y1="620" x2="738" y2="620" stroke="#0A0A0A" stroke-width="10"/>
+</svg>

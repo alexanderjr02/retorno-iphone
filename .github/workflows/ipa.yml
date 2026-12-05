@@ -1,0 +1,45 @@
+# Gera o Retorno.ipa sem assinatura. Quem assina e o Sideloadly, no PC,
+# com o seu Apple ID na hora de instalar no iPhone.
+name: Gerar IPA
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  ipa:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - name: Baixar o projeto
+        uses: actions/checkout@v6
+
+      - name: Instalar Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.41.9
+          cache: true
+
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter test
+
+      - name: Compilar para iPhone (sem assinatura)
+        run: flutter build ios --release --no-codesign
+
+      - name: Empacotar o .ipa
+        run: |
+          mkdir -p saida/Payload
+          cp -R build/ios/iphoneos/Runner.app saida/Payload/
+          cd saida
+          zip -qry Retorno.ipa Payload
+          ls -lh Retorno.ipa
+
+      - name: Publicar o .ipa
+        uses: actions/upload-artifact@v4
+        with:
+          name: Retorno-ipa
+          path: saida/Retorno.ipa
+          retention-days: 30
